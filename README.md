@@ -1,6 +1,7 @@
 # TavernBoard — Trustless On-Chain Guild Quest Escrow, Soulbound Reputation & MCP Gateway for Gno.land
 
 > **Submitted to Gnome Tavern Hackathon | Gno.land (`$40,000` Prize Pool)**  
+> **Live `gnoweb` Deployment (`onyx-1`)**: [https://onyx.testnets.gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard](https://onyx.testnets.gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard)  
 > **Live Onyx-1 Realm Path**: `gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard`  
 > **Realm Deployment Tx (`onyx-1` Block `#1587956`)**: `eYIUXK2LTsMHqBXCTURLtVWaaRWrQaOWal+U3q2rGeI=`  
 > **Target RPC**: `https://rpc.latest.testnets.gno.land:443` (`onyx-1`)
