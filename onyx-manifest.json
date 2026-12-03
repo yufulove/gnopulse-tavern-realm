@@ -1,0 +1,37 @@
+{
+  "deployed": true,
+  "deployedAtUtc": "2026-12-03T04:28:08.581296+00:00",
+  "chainId": "onyx-1",
+  "rpcUrl": "https://rpc.latest.testnets.gno.land",
+  "deployer": "g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja",
+  "hunter": "g1phe8g0q3cmgqz8ykvr3hcztzna73r4vj6shssk",
+  "pkgPath": "gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard",
+  "deployTxHash": "eYIUXK2LTsMHqBXCTURLtVWaaRWrQaOWal+U3q2rGeI=",
+  "transactions": [
+    {
+      "step": "Publish TavernBoard Realm (addpkg)",
+      "txHash": "eYIUXK2LTsMHqBXCTURLtVWaaRWrQaOWal+U3q2rGeI=",
+      "raw": "height: 0\ndata: # \ud83c\udf7a TavernBoard \u2014 On-Chain Guild Quest Escrow & MCP Gateway\n\n> Trustless `ugnot` bounty escrow, sybil-resistant peer endorsements, soulbound builder XP, and AI-ready `json/summary` ABC"
+    },
+    {
+      "step": "SubmitProof (Quest #1 by hunter1)",
+      "txHash": "T2FFo8GIww9EUll/bv0e6/HjlklSAblG4WO+E++DoxM=",
+      "raw": "(1 int)\n\n\nOK!\nGAS WANTED: 5000000\nGAS USED:   3468944\nHEIGHT:     1588021\nSTORAGE DELTA:  3185 bytes\nSTORAGE FEE:    318500ugnot\nTOTAL TX COST:  468500ugnot\nEVENTS:     [{\"type\":\"ProofSubmitted\",\"attrs\":[{\"key\":\"quest_id\",\"value\":\"1\"},{\"key\":\"proof_id\",\"value\":\"1\"},{\"key\":\"hunter\",\"value\":\"g1phe8g0q3cmgqz8ykvr3hcztzna73r4vj6shssk\"}],\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"},{\"bytes_delta\":3185,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":318500},\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"}]\nINFO:       \nTX HASH:    T2FFo8GIww9EUll/bv0e6/HjlklSAblG4WO+E++DoxM=\n\nEnter password."
+    },
+    {
+      "step": "SubmitProof (Quest #2 by hunter1)",
+      "txHash": "zFL95SZqTNfZvhNK/bzIFswZlpru+SF6kTlypS8DGIM=",
+      "raw": "(1 int)\n\n\nOK!\nGAS WANTED: 5000000\nGAS USED:   3671941\nHEIGHT:     1588023\nSTORAGE DELTA:  1749 bytes\nSTORAGE FEE:    174900ugnot\nTOTAL TX COST:  324900ugnot\nEVENTS:     [{\"type\":\"ProofSubmitted\",\"attrs\":[{\"key\":\"quest_id\",\"value\":\"2\"},{\"key\":\"proof_id\",\"value\":\"1\"},{\"key\":\"hunter\",\"value\":\"g1phe8g0q3cmgqz8ykvr3hcztzna73r4vj6shssk\"}],\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"},{\"bytes_delta\":1749,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":174900},\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"}]\nINFO:       \nTX HASH:    zFL95SZqTNfZvhNK/bzIFswZlpru+SF6kTlypS8DGIM=\n\nEnter password."
+    },
+    {
+      "step": "EndorseProof (Quest #1, Proof #1)",
+      "txHash": "rFVmIyrPupULubGaP224ajmXt4ypLxvC2Vcd7hIEVQY=",
+      "raw": "(1 int)\n\n\nOK!\nGAS WANTED: 5000000\nGAS USED:   3742388\nHEIGHT:     1588024\nSTORAGE DELTA:  131 bytes\nSTORAGE FEE:    13100ugnot\nTOTAL TX COST:  163100ugnot\nEVENTS:     [{\"type\":\"ProofEndorsed\",\"attrs\":[{\"key\":\"quest_id\",\"value\":\"1\"},{\"key\":\"proof_id\",\"value\":\"1\"},{\"key\":\"endorser\",\"value\":\"g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja\"}],\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"},{\"bytes_delta\":131,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":13100},\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"}]\nINFO:       \nTX HASH:    rFVmIyrPupULubGaP224ajmXt4ypLxvC2Vcd7hIEVQY=\n\nEnter password."
+    },
+    {
+      "step": "ApproveQuest (Quest #1 -> 4.95 GNOT paid)",
+      "txHash": "hsmLrl0c7qArz6Dbe0tXNisEN/u62JEZn5h1iqODxyU=",
+      "raw": "OK!\nGAS WANTED: 5000000\nGAS USED:   4563743\nHEIGHT:     1588025\nSTORAGE DELTA:  77 bytes\nSTORAGE FEE:    7700ugnot\nTOTAL TX COST:  157700ugnot\nEVENTS:     [{\"from\":\"g17qz6zm26a0ggq6m8f77zk0c07dxxc8vyt0txgn\",\"to\":\"g1phe8g0q3cmgqz8ykvr3hcztzna73r4vj6shssk\",\"coins\":[{\"denom\":\"ugnot\",\"amount\":4950000}]},{\"type\":\"QuestAwarded\",\"attrs\":[{\"key\":\"quest_id\",\"value\":\"1\"},{\"key\":\"winner\",\"value\":\"g1phe8g0q3cmgqz8ykvr3hcztzna73r4vj6shssk\"},{\"key\":\"payout_ugnot\",\"value\":\"4950000\"},{\"key\":\"guild_fee_ugnot\",\"value\":\"50000\"}],\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"},{\"bytes_delta\":77,\"fee_delta\":{\"denom\":\"ugnot\",\"amount\":7700},\"pkg_path\":\"gno.land/r/g18edtewtk4x0usuwezrt3la9unzdzjhdpydzeja/tavernboard\"}]\nINFO:       \nTX HASH:    hsmLrl0c7qArz6Dbe0tXNisEN/u62JEZn5h1iqODxyU=\n\nEnter password."
+    }
+  ]
+}
