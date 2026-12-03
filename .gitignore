@@ -1,0 +1,15 @@
+# Secrets & Local Keyring (NEVER COMMIT)
+.gnokeys/
+.env
+.env.*
+!.env.example
+*.secret
+
+# Build & Cache Artifacts
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/dist/
+demo_video/
+gno.test.*
