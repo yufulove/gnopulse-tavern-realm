@@ -57,6 +57,7 @@ import { onMounted, ref } from "vue";
 import McpAndWalletComposer from "./components/McpAndWalletComposer.vue";
 import QuestHallPanel from "./components/QuestHallPanel.vue";
 import TavernHeader from "./components/TavernHeader.vue";
+import { standaloneFetchChainStatus, standaloneFetchTavernState, standaloneQueryQrender } from "./standaloneGnoRpc";
 import type { ChainStatus, TavernState } from "./types";
 
 const chainStatus = ref<ChainStatus | null>(null);
@@ -66,22 +67,37 @@ const walletAddr = ref<string>("");
 const selectedQuestId = ref<number | null>(null);
 
 async function loadAll(): Promise<void> {
-  const [stRes, tvRes] = await Promise.all([fetch("/api/chain-status"), fetch("/api/tavern")]);
-  if (stRes.ok) {
-    chainStatus.value = (await stRes.json()) as ChainStatus;
+  try {
+    const [stRes, tvRes] = await Promise.all([fetch("./api/chain-status"), fetch("./api/tavern")]);
+    const ct = stRes.headers.get("content-type") || "";
+    if (stRes.ok && tvRes.ok && ct.includes("application/json")) {
+      chainStatus.value = (await stRes.json()) as ChainStatus;
+      tavern.value = (await tvRes.json()) as TavernState;
+      qrenderText.value = tavern.value.homeMarkdown;
+      return;
+    }
+  } catch {
+    // Fallback to direct browser Gno.land Onyx-1 ABCI RPC on GitHub Pages
   }
-  if (tvRes.ok) {
-    tavern.value = (await tvRes.json()) as TavernState;
-    qrenderText.value = tavern.value.homeMarkdown;
-  }
+  const [st, tv] = await Promise.all([standaloneFetchChainStatus(), standaloneFetchTavernState()]);
+  chainStatus.value = st;
+  tavern.value = tv;
+  qrenderText.value = tv.homeMarkdown;
 }
 
 async function probeSysUsers(): Promise<void> {
-  const res = await fetch("/api/qrender?pkg_path=gno.land/r/sys/users&subpath=");
-  if (res.ok) {
-    const data = (await res.json()) as { markdown: string };
-    qrenderText.value = data.markdown;
+  try {
+    const res = await fetch("./api/qrender?pkg_path=gno.land/r/sys/users&subpath=");
+    const ct = res.headers.get("content-type") || "";
+    if (res.ok && ct.includes("application/json")) {
+      const data = (await res.json()) as { markdown: string };
+      qrenderText.value = data.markdown;
+      return;
+    }
+  } catch {
+    // Direct Onyx-1 ABCI vm/qrender fallback
   }
+  qrenderText.value = await standaloneQueryQrender("gno.land/r/sys/users", "");
 }
 
 async function connectAdena(): Promise<void> {

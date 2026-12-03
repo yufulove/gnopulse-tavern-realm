@@ -1,1 +1,1 @@
-{"root":["./src/main.ts","./src/types.ts","./src/app.vue","./src/components/mcpandwalletcomposer.vue","./src/components/questhallpanel.vue","./src/components/tavernheader.vue"],"version":"5.6.3"}
+{"root":["./src/main.ts","./src/standalonegnorpc.ts","./src/types.ts","./src/app.vue","./src/components/mcpandwalletcomposer.vue","./src/components/questhallpanel.vue","./src/components/tavernheader.vue"],"version":"5.6.3"}

@@ -89,6 +89,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
+import { standaloneComposeTx, standaloneInvokeMcp } from "../standaloneGnoRpc";
 import type { ComposedTx } from "../types";
 
 const props = defineProps<{
@@ -141,18 +142,25 @@ async function handleCompose(): Promise<void> {
   } catch {
     parsedArgs = [argsJson.value];
   }
-  const resp = await fetch("/api/compose-tx", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      func_name: funcName.value,
-      args: parsedArgs,
-      send_ugnot: sendUgnot.value,
-    }),
-  });
-  if (resp.ok) {
-    composed.value = (await resp.json()) as ComposedTx;
+  try {
+    const resp = await fetch("./api/compose-tx", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        func_name: funcName.value,
+        args: parsedArgs,
+        send_ugnot: sendUgnot.value,
+      }),
+    });
+    const ct = resp.headers.get("content-type") || "";
+    if (resp.ok && ct.includes("application/json")) {
+      composed.value = (await resp.json()) as ComposedTx;
+      return;
+    }
+  } catch {
+    // Client-side composer on GitHub Pages
   }
+  composed.value = standaloneComposeTx(funcName.value, parsedArgs, sendUgnot.value);
 }
 
 async function invokeMcpDemo(target: string): Promise<void> {
@@ -168,13 +176,23 @@ async function invokeMcpDemo(target: string): Promise<void> {
             arguments: target === "gno_render_gnoweb" ? { pkg_path: "gno.land/r/sys/users", subpath: "" } : {},
           },
         };
-  const resp = await fetch("/mcp", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const json = await resp.json();
-  mcpOutput.value = JSON.stringify(json, null, 2);
+  try {
+    const resp = await fetch("./mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const ct = resp.headers.get("content-type") || "";
+    if (resp.ok && ct.includes("application/json")) {
+      const json = await resp.json();
+      mcpOutput.value = JSON.stringify(json, null, 2);
+      return;
+    }
+  } catch {
+    // Live browser-to-Onyx ABCI MCP gateway simulation on GitHub Pages
+  }
+  const sim = await standaloneInvokeMcp(target);
+  mcpOutput.value = JSON.stringify(sim, null, 2);
 }
 
 onMounted(async () => {
